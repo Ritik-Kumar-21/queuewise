@@ -1,0 +1,4 @@
+exception: QueueException
+fields:
+  message: String
+  code: String

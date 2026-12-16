@@ -1,0 +1,44 @@
+emailIdp:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+admin:
+  - createDepartment:
+  - updateDepartment:
+  - getAnalytics:
+  - getAllTickets:
+  - listUsers:
+  - assignStaffRole:
+department:
+  - getAll:
+  - getSummaryList:
+profile:
+  - getMyProfile:
+  - updateMyProfile:
+queue:
+  - joinQueue:
+  - getMyActiveTickets:
+  - getMyTicket:
+  - getPosition:
+  - cancelTicket:
+  - getHistory:
+  - submitFeedback:
+  - watchUpdates:
+staff:
+  - getManagedDepartments:
+  - getDashboard:
+  - callNext:
+  - markServing:
+  - completeTicket:
+  - skipTicket:
+  - pauseQueue:
+  - verifyQrToken:
+greeting:
+  - hello:

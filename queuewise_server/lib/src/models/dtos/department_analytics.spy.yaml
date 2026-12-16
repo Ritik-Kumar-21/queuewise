@@ -1,0 +1,12 @@
+class: DepartmentAnalytics
+fields:
+  departmentId: int
+  departmentName: String
+  departmentCode: String
+  totalToday: int
+  waitingNow: int
+  completedToday: int
+  skippedToday: int
+  avgWaitMinutes: double
+  avgRating: double
+  feedbackCount: int

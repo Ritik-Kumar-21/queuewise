@@ -1,0 +1,25 @@
+class: QueueTicket
+table: queue_ticket
+fields:
+  ticketNumber: String
+  sequenceNumber: int
+  departmentId: int, relation(parent=department, onDelete=Cascade)
+  studentAuthUserId: UuidValue
+  studentName: String
+  studentCampusId: String
+  notes: String?
+  status: TicketStatus, default=waiting
+  qrCodeData: String
+  estimatedWaitMinutes: int, default=0
+  createdAt: DateTime, default=now
+  calledAt: DateTime?
+  servingStartedAt: DateTime?
+  completedAt: DateTime?
+indexes:
+  queue_ticket_dept_status_idx:
+    fields: departmentId, status
+  queue_ticket_student_status_idx:
+    fields: studentAuthUserId, status
+  queue_ticket_qr_idx:
+    fields: qrCodeData
+    unique: true

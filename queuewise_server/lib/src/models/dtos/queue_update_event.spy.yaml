@@ -1,0 +1,8 @@
+class: QueueUpdateEvent
+fields:
+  eventType: QueueEventType
+  departmentId: int
+  ticketId: int?
+  ticketNumber: String?
+  message: String
+  timestamp: DateTime

@@ -1,0 +1,13 @@
+class: StaffProfile
+table: staff_profile
+fields:
+  authUser: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  departmentId: int, relation(parent=department, onDelete=Cascade)
+  canManageQueue: bool, default=true
+  canVerifyQr: bool, default=true
+  isActive: bool, default=true
+  createdAt: DateTime, default=now
+indexes:
+  staff_profile_user_dept_idx:
+    fields: authUserId, departmentId
+    unique: true

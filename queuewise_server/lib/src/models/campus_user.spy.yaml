@@ -1,0 +1,13 @@
+class: CampusUser
+table: campus_user
+fields:
+  authUser: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  fullName: String
+  campusId: String
+  role: UserRole, default=student
+  assignedDepartmentId: int?
+  createdAt: DateTime, default=now
+indexes:
+  campus_user_auth_user_idx:
+    fields: authUserId
+    unique: true

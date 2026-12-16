@@ -1,0 +1,10 @@
+enum: QueueEventType
+values:
+  - ticketCreated
+  - ticketCalled
+  - ticketServing
+  - ticketCompleted
+  - ticketSkipped
+  - ticketCancelled
+  - queueStatusChanged
+  - departmentUpdated

@@ -1,0 +1,8 @@
+class: AnalyticsOverview
+fields:
+  totalTicketsToday: int
+  activeWaitingNow: int
+  completedToday: int
+  avgWaitMinutes: double
+  overallAvgRating: double
+  departments: List<DepartmentAnalytics>

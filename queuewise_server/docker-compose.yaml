@@ -1,0 +1,44 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: queuewise
+      POSTGRES_PASSWORD: "Us_BQMMPDA7VXQa60b_c86_s-WCF33JO"
+    volumes:
+      - queuewise_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:6.2.6
+    ports:
+      - "8091:6379"
+    command: redis-server --requirepass "MHzMxB67c1OZqIJe5hjM4eEmoz90SrHO"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: queuewise_test
+      POSTGRES_PASSWORD: "g2EJPe3RfMKGvd-0NMbWF5oOtrWI1Aa0"
+    volumes:
+      - queuewise_test_data:/var/lib/postgresql/data
+
+  redis_test:
+    image: redis:6.2.6
+    ports:
+      - "9091:6379"
+    command: redis-server --requirepass "sVJ2XTHdUN9e9IYK4p2hUBXx56xRke-1"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+volumes:
+  queuewise_data:
+  queuewise_test_data:

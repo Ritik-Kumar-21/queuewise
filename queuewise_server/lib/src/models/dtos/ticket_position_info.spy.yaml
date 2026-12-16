@@ -1,0 +1,12 @@
+class: TicketPositionInfo
+fields:
+  ticket: QueueTicket
+  departmentName: String
+  departmentCode: String
+  departmentLocation: String
+  isDepartmentPaused: bool
+  announcementBanner: String?
+  peopleAhead: int
+  estimatedWaitMinutes: int
+  currentlyServingToken: String?
+  hasFeedback: bool

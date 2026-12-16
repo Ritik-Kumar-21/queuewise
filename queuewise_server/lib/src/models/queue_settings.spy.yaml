@@ -1,0 +1,13 @@
+class: QueueSettings
+table: queue_settings
+fields:
+  departmentId: int, relation(parent=department, onDelete=Cascade)
+  maxQueueSize: int, default=100
+  allowNewTokens: bool, default=true
+  qrVerificationRequired: bool, default=false
+  announcementBanner: String?
+  updatedAt: DateTime, default=now
+indexes:
+  queue_settings_department_idx:
+    fields: departmentId
+    unique: true

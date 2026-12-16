@@ -1,0 +1,7 @@
+class: DepartmentSummary
+fields:
+  department: Department
+  settings: QueueSettings?
+  waitingCount: int
+  estimatedWaitMinutes: int
+  currentlyServingToken: String?

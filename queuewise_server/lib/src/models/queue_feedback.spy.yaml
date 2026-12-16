@@ -1,0 +1,13 @@
+class: QueueFeedback
+table: queue_feedback
+fields:
+  ticketId: int, relation(parent=queue_ticket, onDelete=Cascade)
+  departmentId: int, relation(parent=department, onDelete=Cascade)
+  studentAuthUserId: UuidValue
+  rating: int
+  comment: String?
+  createdAt: DateTime, default=now
+indexes:
+  queue_feedback_ticket_idx:
+    fields: ticketId
+    unique: true

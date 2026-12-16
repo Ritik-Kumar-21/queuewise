@@ -1,0 +1,8 @@
+enum: TicketStatus
+values:
+  - waiting
+  - called
+  - serving
+  - completed
+  - skipped
+  - cancelled

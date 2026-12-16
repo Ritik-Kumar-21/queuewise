@@ -1,0 +1,18 @@
+class: Department
+table: department
+fields:
+  name: String
+  code: String
+  description: String
+  location: String
+  iconName: String, default='business'
+  avgServiceMinutes: int, default=5
+  isActive: bool, default=true
+  isPaused: bool, default=false
+  nextTokenNumber: int, default=1
+  currentServingTicketId: int?
+  createdAt: DateTime, default=now
+indexes:
+  department_code_idx:
+    fields: code
+    unique: true

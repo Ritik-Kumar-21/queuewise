@@ -1,0 +1,10 @@
+class: StaffDashboardData
+fields:
+  department: Department
+  settings: QueueSettings?
+  currentlyServing: QueueTicket?
+  calledTickets: List<QueueTicket>
+  waitingTickets: List<QueueTicket>
+  completedTodayCount: int
+  skippedTodayCount: int
+  avgWaitMinutesToday: double

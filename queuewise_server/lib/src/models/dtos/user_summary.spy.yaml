@@ -1,0 +1,5 @@
+class: UserSummary
+fields:
+  campusUser: CampusUser
+  email: String?
+  staffProfiles: List<StaffProfile>
