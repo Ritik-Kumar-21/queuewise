@@ -20,6 +20,7 @@ import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
 import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
 import '../endpoints/admin_endpoint.dart' as _i5t1w2d2;
+import '../endpoints/appointment_endpoint.dart' as _ivwn3vsl;
 import '../endpoints/department_endpoint.dart' as _il7z9g4u;
 import '../endpoints/profile_endpoint.dart' as _i2cx2pww;
 import '../endpoints/queue_endpoint.dart' as _iu1irfsk;
@@ -55,6 +56,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'admin',
+          null,
+        ),
+      'appointment': _ivwn3vsl.AppointmentEndpoint()
+        ..initialize(
+          server,
+          'appointment',
           null,
         ),
       'department': _il7z9g4u.DepartmentEndpoint()
@@ -516,6 +523,141 @@ class Endpoints extends _is.EndpointDispatch {
         ),
       },
     );
+    connectors['appointment'] = _is.EndpointConnector(
+      name: 'appointment',
+      endpoint: endpoints['appointment']!,
+      methodConnectors: {
+        'getAvailableSlots': _is.MethodConnector(
+          name: 'getAvailableSlots',
+          params: {
+            'departmentId': _is.ParameterDescription(
+              name: 'departmentId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'date': _is.ParameterDescription(
+              name: 'date',
+              type: _is.getType<DateTime>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['appointment'] as _ivwn3vsl.AppointmentEndpoint)
+                      .getAvailableSlots(
+                        session,
+                        params['departmentId'],
+                        params['date'],
+                      ),
+        ),
+        'bookAppointment': _is.MethodConnector(
+          name: 'bookAppointment',
+          params: {
+            'departmentId': _is.ParameterDescription(
+              name: 'departmentId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'slotStart': _is.ParameterDescription(
+              name: 'slotStart',
+              type: _is.getType<DateTime>(),
+              nullable: false,
+            ),
+            'purpose': _is.ParameterDescription(
+              name: 'purpose',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['appointment'] as _ivwn3vsl.AppointmentEndpoint)
+                      .bookAppointment(
+                        session,
+                        departmentId: params['departmentId'],
+                        slotStart: params['slotStart'],
+                        purpose: params['purpose'],
+                      ),
+        ),
+        'getMyAppointments': _is.MethodConnector(
+          name: 'getMyAppointments',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['appointment'] as _ivwn3vsl.AppointmentEndpoint)
+                      .getMyAppointments(session),
+        ),
+        'cancelAppointment': _is.MethodConnector(
+          name: 'cancelAppointment',
+          params: {
+            'appointmentId': _is.ParameterDescription(
+              name: 'appointmentId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['appointment'] as _ivwn3vsl.AppointmentEndpoint)
+                      .cancelAppointment(
+                        session,
+                        params['appointmentId'],
+                      ),
+        ),
+        'checkInAppointment': _is.MethodConnector(
+          name: 'checkInAppointment',
+          params: {
+            'appointmentId': _is.ParameterDescription(
+              name: 'appointmentId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['appointment'] as _ivwn3vsl.AppointmentEndpoint)
+                      .checkInAppointment(
+                        session,
+                        params['appointmentId'],
+                      ),
+        ),
+        'getDepartmentAppointments': _is.MethodConnector(
+          name: 'getDepartmentAppointments',
+          params: {
+            'departmentId': _is.ParameterDescription(
+              name: 'departmentId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['appointment'] as _ivwn3vsl.AppointmentEndpoint)
+                      .getDepartmentAppointments(
+                        session,
+                        params['departmentId'],
+                      ),
+        ),
+      },
+    );
     connectors['department'] = _is.EndpointConnector(
       name: 'department',
       endpoint: endpoints['department']!,
@@ -541,6 +683,30 @@ class Endpoints extends _is.EndpointDispatch {
               ) async =>
                   (endpoints['department'] as _il7z9g4u.DepartmentEndpoint)
                       .getSummaryList(session),
+        ),
+        'getLobbyBoard': _is.MethodConnector(
+          name: 'getLobbyBoard',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['department'] as _il7z9g4u.DepartmentEndpoint)
+                      .getLobbyBoard(session),
+        ),
+        'watchLobbyUpdates': _is.MethodStreamConnector(
+          name: 'watchLobbyUpdates',
+          params: {},
+          streamParams: {},
+          returnType: _is.MethodStreamReturnType.streamType,
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+                Map<String, Stream> streamParams,
+              ) => (endpoints['department'] as _il7z9g4u.DepartmentEndpoint)
+                  .watchLobbyUpdates(session),
         ),
       },
     );

@@ -13,12 +13,19 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _ida;
 import 'dart:io' as _idi;
+import 'package:queuewise_server/src/generated/appointment.dart' as _ivyzlem0;
 import 'package:queuewise_server/src/generated/campus_user.dart' as _iekpzgcl;
 import 'package:queuewise_server/src/generated/department.dart' as _i36kfxkr;
 import 'package:queuewise_server/src/generated/dtos/analytics_overview.dart'
     as _i8jkqv3y;
+import 'package:queuewise_server/src/generated/dtos/appointment_slot.dart'
+    as _ik402j4x;
+import 'package:queuewise_server/src/generated/dtos/appointment_view.dart'
+    as _ik3n7q82;
 import 'package:queuewise_server/src/generated/dtos/department_summary.dart'
     as _i9tkw0ri;
+import 'package:queuewise_server/src/generated/dtos/lobby_board_item.dart'
+    as _ie9ozvy5;
 import 'package:queuewise_server/src/generated/dtos/queue_update_event.dart'
     as _ilj4erpi;
 import 'package:queuewise_server/src/generated/dtos/staff_dashboard_data.dart'
@@ -177,6 +184,8 @@ class TestEndpoints {
 
   late final _AdminEndpoint admin;
 
+  late final _AppointmentEndpoint appointment;
+
   late final _DepartmentEndpoint department;
 
   late final _ProfileEndpoint profile;
@@ -204,6 +213,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     admin = _AdminEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    appointment = _AppointmentEndpoint(
       endpoints,
       serializationManager,
     );
@@ -791,6 +804,212 @@ class _AdminEndpoint {
   }
 }
 
+class _AppointmentEndpoint {
+  _AppointmentEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<List<_ik402j4x.AppointmentSlot>> getAvailableSlots(
+    _ist.TestSessionBuilder sessionBuilder,
+    int departmentId,
+    DateTime date,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'appointment',
+            method: 'getAvailableSlots',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'appointment',
+          methodName: 'getAvailableSlots',
+          parameters: _ist.testObjectToJson({
+            'departmentId': departmentId,
+            'date': date,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_ik402j4x.AppointmentSlot>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ik3n7q82.AppointmentView> bookAppointment(
+    _ist.TestSessionBuilder sessionBuilder, {
+    required int departmentId,
+    required DateTime slotStart,
+    required String purpose,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'appointment',
+            method: 'bookAppointment',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'appointment',
+          methodName: 'bookAppointment',
+          parameters: _ist.testObjectToJson({
+            'departmentId': departmentId,
+            'slotStart': slotStart,
+            'purpose': purpose,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ik3n7q82.AppointmentView>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<List<_ik3n7q82.AppointmentView>> getMyAppointments(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'appointment',
+            method: 'getMyAppointments',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'appointment',
+          methodName: 'getMyAppointments',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_ik3n7q82.AppointmentView>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ivyzlem0.Appointment> cancelAppointment(
+    _ist.TestSessionBuilder sessionBuilder,
+    int appointmentId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'appointment',
+            method: 'cancelAppointment',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'appointment',
+          methodName: 'cancelAppointment',
+          parameters: _ist.testObjectToJson({'appointmentId': appointmentId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ivyzlem0.Appointment>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i412bag0.TicketPositionInfo> checkInAppointment(
+    _ist.TestSessionBuilder sessionBuilder,
+    int appointmentId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'appointment',
+            method: 'checkInAppointment',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'appointment',
+          methodName: 'checkInAppointment',
+          parameters: _ist.testObjectToJson({'appointmentId': appointmentId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i412bag0.TicketPositionInfo>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<List<_ik3n7q82.AppointmentView>> getDepartmentAppointments(
+    _ist.TestSessionBuilder sessionBuilder,
+    int departmentId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'appointment',
+            method: 'getDepartmentAppointments',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'appointment',
+          methodName: 'getDepartmentAppointments',
+          parameters: _ist.testObjectToJson({'departmentId': departmentId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_ik3n7q82.AppointmentView>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
 class _DepartmentEndpoint {
   _DepartmentEndpoint(
     this._endpointDispatch,
@@ -859,6 +1078,68 @@ class _DepartmentEndpoint {
         await _localUniqueSession.close();
       }
     });
+  }
+
+  _ida.Future<List<_ie9ozvy5.LobbyBoardItem>> getLobbyBoard(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'department',
+            method: 'getLobbyBoard',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'department',
+          methodName: 'getLobbyBoard',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_ie9ozvy5.LobbyBoardItem>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Stream<_ilj4erpi.QueueUpdateEvent> watchLobbyUpdates(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) {
+    var _localTestStreamManager =
+        _ist.TestStreamManager<_ilj4erpi.QueueUpdateEvent>();
+    _ist.callStreamFunctionAndHandleExceptions(
+      () async {
+        var _localUniqueSession =
+            (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+              endpoint: 'department',
+              method: 'watchLobbyUpdates',
+            );
+        var _localCallContext = await _endpointDispatch
+            .getMethodStreamCallContext(
+              createSessionCallback: (_) => _localUniqueSession,
+              endpointPath: 'department',
+              methodName: 'watchLobbyUpdates',
+              arguments: {},
+              requestedInputStreams: [],
+              serializationManager: _serializationManager,
+            );
+        await _localTestStreamManager.callStreamMethod(
+          _localCallContext,
+          _localUniqueSession,
+          {},
+        );
+      },
+      _localTestStreamManager.outputStreamController,
+    );
+    return _localTestStreamManager.outputStreamController.stream;
   }
 }
 

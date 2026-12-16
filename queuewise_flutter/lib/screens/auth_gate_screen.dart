@@ -5,6 +5,7 @@ import 'package:serverpod_auth_idp_flutter/serverpod_auth_idp_flutter.dart';
 
 import '../client.dart';
 import '../theme/queue_theme.dart';
+import 'lobby_board_screen.dart';
 
 /// Authentication gate showing QueueWise branding, Serverpod's [SignInWidget],
 /// and copyable demo account credentials for Student, Staff, and Admin roles.
@@ -84,6 +85,22 @@ class AuthGateScreen extends StatelessWidget {
           const _FeatureBullet(
             icon: Icons.analytics_outlined,
             text: 'Live staff controls & department wait analytics',
+          ),
+          const SizedBox(height: 20),
+          OutlinedButton.icon(
+            style: OutlinedButton.styleFrom(
+              foregroundColor: Colors.white,
+              side: BorderSide(color: Colors.white.withValues(alpha: 0.45)),
+            ),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const LobbyBoardScreen(),
+                ),
+              );
+            },
+            icon: const Icon(Icons.tv_rounded, size: 18),
+            label: const Text('Open Public Lobby Display'),
           ),
         ],
       ),

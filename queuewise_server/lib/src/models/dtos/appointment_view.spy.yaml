@@ -1,0 +1,6 @@
+class: AppointmentView
+fields:
+  appointment: Appointment
+  departmentName: String
+  departmentCode: String
+  departmentLocation: String

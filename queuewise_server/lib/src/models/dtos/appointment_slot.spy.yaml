@@ -1,0 +1,7 @@
+class: AppointmentSlot
+fields:
+  slotStart: DateTime
+  slotEnd: DateTime
+  bookedCount: int
+  capacity: int
+  isAvailable: bool

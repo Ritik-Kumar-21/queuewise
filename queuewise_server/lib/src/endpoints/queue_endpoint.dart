@@ -16,122 +16,12 @@ class QueueEndpoint extends Endpoint {
     String? notes,
   }) async {
     final user = await requireCampusUser(session);
-    final trimmedNotes = notes?.trim();
-
-    final createdTicket = await session.db.transaction((tx) async {
-      final deptRows = await Department.db.find(
-        session,
-        where: (t) => t.id.equals(departmentId),
-        lockMode: LockMode.forUpdate,
-        transaction: tx,
-      );
-      final dept = deptRows.firstOrNull;
-      if (dept == null || !dept.isActive) {
-        throw QueueException(
-          message: 'This department is not currently active.',
-          code: 'department_inactive',
-        );
-      }
-      if (dept.isPaused) {
-        throw QueueException(
-          message: '${dept.name} queue is currently paused.',
-          code: 'queue_paused',
-        );
-      }
-
-      final settings = await QueueSettings.db.findFirstRow(
-        session,
-        where: (t) => t.departmentId.equals(dept.id!),
-        transaction: tx,
-      );
-      if (settings != null && !settings.allowNewTokens) {
-        throw QueueException(
-          message: '${dept.name} is not issuing new tokens right now.',
-          code: 'tokens_disabled',
-        );
-      }
-
-      final existingActive = await QueueTicket.db.findFirstRow(
-        session,
-        where: (t) =>
-            t.departmentId.equals(dept.id!) &
-            t.studentAuthUserId.equals(user.authUserId) &
-            (t.status.equals(TicketStatus.waiting) |
-                t.status.equals(TicketStatus.called) |
-                t.status.equals(TicketStatus.serving)),
-        transaction: tx,
-      );
-      if (existingActive != null) {
-        throw QueueException(
-          message:
-              'You already have an active ticket (${existingActive.ticketNumber}) in ${dept.name}.',
-          code: 'duplicate_ticket',
-        );
-      }
-
-      final activeWaiting = await QueueTicket.db.count(
-        session,
-        where: (t) =>
-            t.departmentId.equals(dept.id!) &
-            t.status.equals(TicketStatus.waiting),
-        transaction: tx,
-      );
-      if (settings != null && activeWaiting >= settings.maxQueueSize) {
-        throw QueueException(
-          message: '${dept.name} has reached its maximum queue capacity.',
-          code: 'queue_full',
-        );
-      }
-
-      final seq = dept.nextTokenNumber;
-      final tokenCode = '${dept.code}${seq.toString().padLeft(3, '0')}';
-      final serviceMins = await computeEffectiveServiceMinutes(
-        session,
-        dept,
-        transaction: tx,
-      );
-      final servingOffset = dept.currentServingTicketId != null ? 1 : 0;
-      final estWait = (activeWaiting + servingOffset) * serviceMins;
-
-      final inserted = await QueueTicket.db.insertRow(
-        session,
-        QueueTicket(
-          ticketNumber: tokenCode,
-          sequenceNumber: seq,
-          departmentId: dept.id!,
-          studentAuthUserId: user.authUserId,
-          studentName: user.fullName,
-          studentCampusId: user.campusId,
-          notes: trimmedNotes?.isEmpty == true ? null : trimmedNotes,
-          status: TicketStatus.waiting,
-          qrCodeData: buildQrPayload(
-            departmentId: dept.id!,
-            ticketNumber: tokenCode,
-            sequenceNumber: seq,
-          ),
-          estimatedWaitMinutes: estWait,
-        ),
-        transaction: tx,
-      );
-
-      await Department.db.updateRow(
-        session,
-        dept.copyWith(nextTokenNumber: seq + 1),
-        transaction: tx,
-      );
-
-      return inserted;
-    });
-
-    await broadcastQueueEvent(
+    final createdTicket = await createQueueTicketAtomic(
       session,
-      eventType: QueueEventType.ticketCreated,
-      departmentId: createdTicket.departmentId,
-      ticketId: createdTicket.id,
-      ticketNumber: createdTicket.ticketNumber,
-      message: 'New token ${createdTicket.ticketNumber} joined the queue.',
+      user: user,
+      departmentId: departmentId,
+      notes: notes,
     );
-
     return buildTicketPositionInfo(session, createdTicket);
   }
 

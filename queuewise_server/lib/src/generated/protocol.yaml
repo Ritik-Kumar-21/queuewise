@@ -16,9 +16,18 @@ admin:
   - getAllTickets:
   - listUsers:
   - assignStaffRole:
+appointment:
+  - getAvailableSlots:
+  - bookAppointment:
+  - getMyAppointments:
+  - cancelAppointment:
+  - checkInAppointment:
+  - getDepartmentAppointments:
 department:
   - getAll:
   - getSummaryList:
+  - getLobbyBoard:
+  - watchLobbyUpdates:
 profile:
   - getMyProfile:
   - updateMyProfile:

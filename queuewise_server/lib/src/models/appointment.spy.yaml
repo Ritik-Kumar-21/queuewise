@@ -1,0 +1,19 @@
+class: Appointment
+table: appointment
+fields:
+  bookingCode: String
+  departmentId: int, relation(parent=department, onDelete=Cascade)
+  studentAuthUserId: UuidValue
+  studentName: String
+  studentCampusId: String
+  slotStart: DateTime
+  slotEnd: DateTime
+  purpose: String
+  status: AppointmentStatus, default=scheduled
+  ticketId: int?
+  createdAt: DateTime, default=now
+indexes:
+  appointment_dept_slot_idx:
+    fields: departmentId, slotStart
+  appointment_student_status_idx:
+    fields: studentAuthUserId, status

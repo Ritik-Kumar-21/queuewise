@@ -7,6 +7,8 @@ import '../client.dart';
 import '../services/queue_stream_controller.dart';
 import '../theme/queue_theme.dart';
 import 'admin_screen.dart';
+import 'appointments_screen.dart';
+import 'lobby_board_screen.dart';
 import 'profile_screen.dart';
 import 'staff_dashboard_screen.dart';
 import 'student_departments_screen.dart';
@@ -150,6 +152,15 @@ class _HomeShellState extends State<HomeShell> {
         ),
       ),
       _NavTab(
+        label: 'Book Slot',
+        icon: Icons.event_available_outlined,
+        selectedIcon: Icons.event_available_rounded,
+        builder: () => AppointmentsScreen(
+          streamController: _streamController,
+          onCheckedInToTicket: () => setState(() => _selectedIndex = 1),
+        ),
+      ),
+      _NavTab(
         label: 'History',
         icon: Icons.history_rounded,
         selectedIcon: Icons.history_rounded,
@@ -211,6 +222,17 @@ class _HomeShellState extends State<HomeShell> {
           ],
         ),
         actions: [
+          IconButton(
+            tooltip: 'Public Lobby Display Board',
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const LobbyBoardScreen(),
+                ),
+              );
+            },
+            icon: const Icon(Icons.tv_rounded),
+          ),
           Padding(
             padding: const EdgeInsets.only(right: 12),
             child: Row(
@@ -271,6 +293,9 @@ class _HomeShellState extends State<HomeShell> {
           ? null
           : NavigationBar(
               selectedIndex: currentIndex,
+              labelBehavior: tabs.length > 5
+                  ? NavigationDestinationLabelBehavior.onlyShowSelected
+                  : NavigationDestinationLabelBehavior.alwaysShow,
               onDestinationSelected: (i) => setState(() => _selectedIndex = i),
               destinations: [
                 for (final t in tabs)

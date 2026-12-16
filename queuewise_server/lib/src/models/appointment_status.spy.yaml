@@ -1,0 +1,7 @@
+enum: AppointmentStatus
+values:
+  - scheduled
+  - checkedIn
+  - completed
+  - cancelled
+  - noShow

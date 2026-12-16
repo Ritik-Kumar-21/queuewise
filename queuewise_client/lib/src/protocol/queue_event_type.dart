@@ -20,7 +20,9 @@ enum QueueEventType implements _isc.SerializableModel {
   ticketSkipped,
   ticketCancelled,
   queueStatusChanged,
-  departmentUpdated;
+  departmentUpdated,
+  appointmentBooked,
+  appointmentUpdated;
 
   static QueueEventType fromJson(String name) {
     switch (name) {
@@ -40,6 +42,10 @@ enum QueueEventType implements _isc.SerializableModel {
         return QueueEventType.queueStatusChanged;
       case 'departmentUpdated':
         return QueueEventType.departmentUpdated;
+      case 'appointmentBooked':
+        return QueueEventType.appointmentBooked;
+      case 'appointmentUpdated':
+        return QueueEventType.appointmentUpdated;
       default:
         throw ArgumentError(
           'Value "$name" cannot be converted to "QueueEventType"',

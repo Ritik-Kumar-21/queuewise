@@ -1,0 +1,7 @@
+class: LobbyBoardItem
+fields:
+  department: Department
+  currentlyServingToken: String?
+  calledTokens: List<String>
+  waitingCount: int
+  estimatedWaitMinutes: int

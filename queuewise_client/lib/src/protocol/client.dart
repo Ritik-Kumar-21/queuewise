@@ -12,12 +12,19 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _ida;
 import 'package:http/http.dart' as _i85jenna;
+import 'package:queuewise_client/src/protocol/appointment.dart' as _isa22ffg;
 import 'package:queuewise_client/src/protocol/campus_user.dart' as _i3qh3zq7;
 import 'package:queuewise_client/src/protocol/department.dart' as _iu9aqjso;
 import 'package:queuewise_client/src/protocol/dtos/analytics_overview.dart'
     as _iz0ow9wq;
+import 'package:queuewise_client/src/protocol/dtos/appointment_slot.dart'
+    as _ifnp71eu;
+import 'package:queuewise_client/src/protocol/dtos/appointment_view.dart'
+    as _i0hpjluz;
 import 'package:queuewise_client/src/protocol/dtos/department_summary.dart'
     as _ibvf52xp;
+import 'package:queuewise_client/src/protocol/dtos/lobby_board_item.dart'
+    as _iks8780o;
 import 'package:queuewise_client/src/protocol/dtos/queue_update_event.dart'
     as _icon0g8n;
 import 'package:queuewise_client/src/protocol/dtos/staff_dashboard_data.dart'
@@ -376,7 +383,80 @@ class EndpointAdmin extends _isc.EndpointRef {
   );
 }
 
-/// Endpoint for browsing campus departments and live queue summaries.
+/// Endpoint for scheduling campus department appointments and checking into
+/// live queues when arriving for an appointment slot.
+/// {@category Endpoint}
+class EndpointAppointment extends _isc.EndpointRef {
+  EndpointAppointment(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'appointment';
+
+  /// Returns available 30-minute appointment slots for [departmentId] on [date].
+  _ida.Future<List<_ifnp71eu.AppointmentSlot>> getAvailableSlots(
+    int departmentId,
+    DateTime date,
+  ) => caller.callServerEndpoint<List<_ifnp71eu.AppointmentSlot>>(
+    'appointment',
+    'getAvailableSlots',
+    {
+      'departmentId': departmentId,
+      'date': date,
+    },
+  );
+
+  /// Books a 30-minute appointment slot at [departmentId].
+  _ida.Future<_i0hpjluz.AppointmentView> bookAppointment({
+    required int departmentId,
+    required DateTime slotStart,
+    required String purpose,
+  }) => caller.callServerEndpoint<_i0hpjluz.AppointmentView>(
+    'appointment',
+    'bookAppointment',
+    {
+      'departmentId': departmentId,
+      'slotStart': slotStart,
+      'purpose': purpose,
+    },
+  );
+
+  /// Returns all appointments belonging to the signed-in user.
+  _ida.Future<List<_i0hpjluz.AppointmentView>> getMyAppointments() =>
+      caller.callServerEndpoint<List<_i0hpjluz.AppointmentView>>(
+        'appointment',
+        'getMyAppointments',
+        {},
+      );
+
+  /// Cancels a scheduled appointment owned by the signed-in user.
+  _ida.Future<_isa22ffg.Appointment> cancelAppointment(int appointmentId) =>
+      caller.callServerEndpoint<_isa22ffg.Appointment>(
+        'appointment',
+        'cancelAppointment',
+        {'appointmentId': appointmentId},
+      );
+
+  /// Checks into a scheduled appointment by issuing a live queue token.
+  _ida.Future<_icor8yuq.TicketPositionInfo> checkInAppointment(
+    int appointmentId,
+  ) => caller.callServerEndpoint<_icor8yuq.TicketPositionInfo>(
+    'appointment',
+    'checkInAppointment',
+    {'appointmentId': appointmentId},
+  );
+
+  /// Staff/admin endpoint to inspect appointments for [departmentId].
+  _ida.Future<List<_i0hpjluz.AppointmentView>> getDepartmentAppointments(
+    int departmentId,
+  ) => caller.callServerEndpoint<List<_i0hpjluz.AppointmentView>>(
+    'appointment',
+    'getDepartmentAppointments',
+    {'departmentId': departmentId},
+  );
+}
+
+/// Endpoint for browsing campus departments, live queue summaries, and
+/// the public lobby "Now Serving" display board.
 /// {@category Endpoint}
 class EndpointDepartment extends _isc.EndpointRef {
   EndpointDepartment(_isc.EndpointCaller caller) : super(caller);
@@ -397,6 +477,26 @@ class EndpointDepartment extends _isc.EndpointRef {
       caller.callServerEndpoint<List<_ibvf52xp.DepartmentSummary>>(
         'department',
         'getSummaryList',
+        {},
+      );
+
+  /// Public read-only snapshot for campus lobby / TV display boards.
+  _ida.Future<List<_iks8780o.LobbyBoardItem>> getLobbyBoard() =>
+      caller.callServerEndpoint<List<_iks8780o.LobbyBoardItem>>(
+        'department',
+        'getLobbyBoard',
+        {},
+      );
+
+  /// Public live update stream for kiosk / lobby display screens.
+  _ida.Stream<_icon0g8n.QueueUpdateEvent> watchLobbyUpdates() =>
+      caller.callStreamingServerEndpoint<
+        _ida.Stream<_icon0g8n.QueueUpdateEvent>,
+        _icon0g8n.QueueUpdateEvent
+      >(
+        'department',
+        'watchLobbyUpdates',
+        {},
         {},
       );
 }
@@ -664,6 +764,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointAdmin admin = EndpointAdmin(this);
 
+  late final EndpointAppointment appointment = EndpointAppointment(this);
+
   late final EndpointDepartment department = EndpointDepartment(this);
 
   late final EndpointProfile profile = EndpointProfile(this);
@@ -681,6 +783,7 @@ class Client extends _isc.ServerpodClientShared {
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,
     'admin': admin,
+    'appointment': appointment,
     'department': department,
     'profile': profile,
     'queue': queue,

@@ -6,7 +6,8 @@ QueueWise is a full-stack campus queue management platform built with **Flutter*
 
 ## Key Features
 
-- **Student Experience:** Email/password authentication, campus department directory with live queue counts and wait estimates, atomic digital token generation (`L001`, `L002`, ...), real-time queue position updates via Serverpod streaming, scannable QR pass, ticket cancellation, visit history, and 1–5 star feedback.
+- **Student Experience:** Email/password authentication, campus department directory with live queue counts and wait estimates, atomic digital token generation (`L001`, `L002`, ...), real-time queue position updates via Serverpod streaming, scannable QR pass, 30-minute appointment slot booking & check-in, ticket cancellation, visit history, and 1–5 star feedback.
+- **Public Lobby Display:** Live "Now Serving" and "Called" kiosk board accessible without sign-in.
 - **Staff Dashboard:** Role-protected department controls to call the next token, start serving, mark completed/skipped, pause/resume queues with announcement banners, and verify student QR/token codes.
 - **Admin & Analytics:** Daily campus KPIs, per-department wait/completion/rating breakdowns, department & `QueueSettings` configuration, and user role/department assignment.
 

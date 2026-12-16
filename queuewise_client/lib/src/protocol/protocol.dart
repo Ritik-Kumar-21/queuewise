@@ -12,8 +12,14 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:queuewise_client/src/protocol/department.dart' as _iu9aqjso;
+import 'package:queuewise_client/src/protocol/dtos/appointment_slot.dart'
+    as _ifnp71eu;
+import 'package:queuewise_client/src/protocol/dtos/appointment_view.dart'
+    as _i0hpjluz;
 import 'package:queuewise_client/src/protocol/dtos/department_summary.dart'
     as _ibvf52xp;
+import 'package:queuewise_client/src/protocol/dtos/lobby_board_item.dart'
+    as _iks8780o;
 import 'package:queuewise_client/src/protocol/dtos/ticket_position_info.dart'
     as _icor8yuq;
 import 'package:queuewise_client/src/protocol/dtos/user_summary.dart'
@@ -23,11 +29,16 @@ import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
 import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _iaic;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
+import 'appointment.dart' as _ihhna9u8;
+import 'appointment_status.dart' as _i3nlgzlh;
 import 'campus_user.dart' as _ibtwdjb5;
 import 'department.dart' as _i30690kx;
 import 'dtos/analytics_overview.dart' as _i7bgtu6c;
+import 'dtos/appointment_slot.dart' as _ieoj52kk;
+import 'dtos/appointment_view.dart' as _ide06gbu;
 import 'dtos/department_analytics.dart' as _i29tr1k9;
 import 'dtos/department_summary.dart' as _iz50zoha;
+import 'dtos/lobby_board_item.dart' as _irjcjsvq;
 import 'dtos/queue_update_event.dart' as _icd2q2dz;
 import 'dtos/staff_dashboard_data.dart' as _igweh8os;
 import 'dtos/ticket_position_info.dart' as _iw21jy4w;
@@ -41,11 +52,16 @@ import 'queue_ticket.dart' as _ir63qdqg;
 import 'staff_profile.dart' as _i6ddbzbv;
 import 'ticket_status.dart' as _i6gr5kxf;
 import 'user_role.dart' as _ir0y0iu6;
+export 'appointment.dart';
+export 'appointment_status.dart';
 export 'campus_user.dart';
 export 'department.dart';
 export 'dtos/analytics_overview.dart';
+export 'dtos/appointment_slot.dart';
+export 'dtos/appointment_view.dart';
 export 'dtos/department_analytics.dart';
 export 'dtos/department_summary.dart';
+export 'dtos/lobby_board_item.dart';
 export 'dtos/queue_update_event.dart';
 export 'dtos/staff_dashboard_data.dart';
 export 'dtos/ticket_position_info.dart';
@@ -74,11 +90,16 @@ class Protocol extends _isc.SerializationManager
       _isc.ProtocolDeserialization.cached(
         this,
         types: const [
+          _isc.getType<_ihhna9u8.Appointment>,
+          _isc.getType<_i3nlgzlh.AppointmentStatus>,
           _isc.getType<_ibtwdjb5.CampusUser>,
           _isc.getType<_i30690kx.Department>,
           _isc.getType<_i7bgtu6c.AnalyticsOverview>,
+          _isc.getType<_ieoj52kk.AppointmentSlot>,
+          _isc.getType<_ide06gbu.AppointmentView>,
           _isc.getType<_i29tr1k9.DepartmentAnalytics>,
           _isc.getType<_iz50zoha.DepartmentSummary>,
+          _isc.getType<_irjcjsvq.LobbyBoardItem>,
           _isc.getType<_icd2q2dz.QueueUpdateEvent>,
           _isc.getType<_igweh8os.StaffDashboardData>,
           _isc.getType<_iw21jy4w.TicketPositionInfo>,
@@ -92,11 +113,16 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_i6ddbzbv.StaffProfile>,
           _isc.getType<_i6gr5kxf.TicketStatus>,
           _isc.getType<_ir0y0iu6.UserRole>,
+          _isc.getType<_ihhna9u8.Appointment?>,
+          _isc.getType<_i3nlgzlh.AppointmentStatus?>,
           _isc.getType<_ibtwdjb5.CampusUser?>,
           _isc.getType<_i30690kx.Department?>,
           _isc.getType<_i7bgtu6c.AnalyticsOverview?>,
+          _isc.getType<_ieoj52kk.AppointmentSlot?>,
+          _isc.getType<_ide06gbu.AppointmentView?>,
           _isc.getType<_i29tr1k9.DepartmentAnalytics?>,
           _isc.getType<_iz50zoha.DepartmentSummary?>,
+          _isc.getType<_irjcjsvq.LobbyBoardItem?>,
           _isc.getType<_icd2q2dz.QueueUpdateEvent?>,
           _isc.getType<_igweh8os.StaffDashboardData?>,
           _isc.getType<_iw21jy4w.TicketPositionInfo?>,
@@ -111,23 +137,32 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_i6gr5kxf.TicketStatus?>,
           _isc.getType<_ir0y0iu6.UserRole?>,
           _isc.getType<List<_i29tr1k9.DepartmentAnalytics>>,
+          _isc.getType<List<String>>,
           _isc.getType<List<_ir63qdqg.QueueTicket>>,
           _isc.getType<List<_i6ddbzbv.StaffProfile>>,
           _isc.getType<List<_icor8yuq.TicketPositionInfo>>,
           _isc.getType<List<_is6q0200.UserSummary>>,
+          _isc.getType<List<_ifnp71eu.AppointmentSlot>>,
+          _isc.getType<List<_i0hpjluz.AppointmentView>>,
           _isc.getType<List<_iu9aqjso.Department>>,
           _isc.getType<List<_ibvf52xp.DepartmentSummary>>,
+          _isc.getType<List<_iks8780o.LobbyBoardItem>>,
         ],
         modules: const [
           _iaic.Protocol.new,
           _iacc.Protocol.new,
         ],
         classNames: const [
+          'Appointment',
+          'AppointmentStatus',
           'CampusUser',
           'Department',
           'AnalyticsOverview',
+          'AppointmentSlot',
+          'AppointmentView',
           'DepartmentAnalytics',
           'DepartmentSummary',
+          'LobbyBoardItem',
           'QueueUpdateEvent',
           'StaffDashboardData',
           'TicketPositionInfo',
@@ -168,6 +203,12 @@ class Protocol extends _isc.SerializationManager
       }
     }
 
+    if (t == _ihhna9u8.Appointment) {
+      return _ihhna9u8.Appointment.fromJson(data) as T;
+    }
+    if (t == _i3nlgzlh.AppointmentStatus) {
+      return _i3nlgzlh.AppointmentStatus.fromJson(data) as T;
+    }
     if (t == _ibtwdjb5.CampusUser) {
       return _ibtwdjb5.CampusUser.fromJson(data) as T;
     }
@@ -177,11 +218,20 @@ class Protocol extends _isc.SerializationManager
     if (t == _i7bgtu6c.AnalyticsOverview) {
       return _i7bgtu6c.AnalyticsOverview.fromJson(data) as T;
     }
+    if (t == _ieoj52kk.AppointmentSlot) {
+      return _ieoj52kk.AppointmentSlot.fromJson(data) as T;
+    }
+    if (t == _ide06gbu.AppointmentView) {
+      return _ide06gbu.AppointmentView.fromJson(data) as T;
+    }
     if (t == _i29tr1k9.DepartmentAnalytics) {
       return _i29tr1k9.DepartmentAnalytics.fromJson(data) as T;
     }
     if (t == _iz50zoha.DepartmentSummary) {
       return _iz50zoha.DepartmentSummary.fromJson(data) as T;
+    }
+    if (t == _irjcjsvq.LobbyBoardItem) {
+      return _irjcjsvq.LobbyBoardItem.fromJson(data) as T;
     }
     if (t == _icd2q2dz.QueueUpdateEvent) {
       return _icd2q2dz.QueueUpdateEvent.fromJson(data) as T;
@@ -222,6 +272,13 @@ class Protocol extends _isc.SerializationManager
     if (t == _ir0y0iu6.UserRole) {
       return _ir0y0iu6.UserRole.fromJson(data) as T;
     }
+    if (t == _isc.getType<_ihhna9u8.Appointment?>()) {
+      return (data != null ? _ihhna9u8.Appointment.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i3nlgzlh.AppointmentStatus?>()) {
+      return (data != null ? _i3nlgzlh.AppointmentStatus.fromJson(data) : null)
+          as T;
+    }
     if (t == _isc.getType<_ibtwdjb5.CampusUser?>()) {
       return (data != null ? _ibtwdjb5.CampusUser.fromJson(data) : null) as T;
     }
@@ -232,6 +289,14 @@ class Protocol extends _isc.SerializationManager
       return (data != null ? _i7bgtu6c.AnalyticsOverview.fromJson(data) : null)
           as T;
     }
+    if (t == _isc.getType<_ieoj52kk.AppointmentSlot?>()) {
+      return (data != null ? _ieoj52kk.AppointmentSlot.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ide06gbu.AppointmentView?>()) {
+      return (data != null ? _ide06gbu.AppointmentView.fromJson(data) : null)
+          as T;
+    }
     if (t == _isc.getType<_i29tr1k9.DepartmentAnalytics?>()) {
       return (data != null
               ? _i29tr1k9.DepartmentAnalytics.fromJson(data)
@@ -240,6 +305,10 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _isc.getType<_iz50zoha.DepartmentSummary?>()) {
       return (data != null ? _iz50zoha.DepartmentSummary.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_irjcjsvq.LobbyBoardItem?>()) {
+      return (data != null ? _irjcjsvq.LobbyBoardItem.fromJson(data) : null)
           as T;
     }
     if (t == _isc.getType<_icd2q2dz.QueueUpdateEvent?>()) {
@@ -294,6 +363,9 @@ class Protocol extends _isc.SerializationManager
               .toList()
           as T;
     }
+    if (t == List<String>) {
+      return (data as List).map((e) => deserialize<String>(e)).toList() as T;
+    }
     if (t == List<_ir63qdqg.QueueTicket>) {
       return (data as List)
               .map((e) => deserialize<_ir63qdqg.QueueTicket>(e))
@@ -318,6 +390,18 @@ class Protocol extends _isc.SerializationManager
               .toList()
           as T;
     }
+    if (t == List<_ifnp71eu.AppointmentSlot>) {
+      return (data as List)
+              .map((e) => deserialize<_ifnp71eu.AppointmentSlot>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i0hpjluz.AppointmentView>) {
+      return (data as List)
+              .map((e) => deserialize<_i0hpjluz.AppointmentView>(e))
+              .toList()
+          as T;
+    }
     if (t == List<_iu9aqjso.Department>) {
       return (data as List)
               .map((e) => deserialize<_iu9aqjso.Department>(e))
@@ -327,6 +411,12 @@ class Protocol extends _isc.SerializationManager
     if (t == List<_ibvf52xp.DepartmentSummary>) {
       return (data as List)
               .map((e) => deserialize<_ibvf52xp.DepartmentSummary>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_iks8780o.LobbyBoardItem>) {
+      return (data as List)
+              .map((e) => deserialize<_iks8780o.LobbyBoardItem>(e))
               .toList()
           as T;
     }
@@ -345,11 +435,16 @@ class Protocol extends _isc.SerializationManager
 
   static String? getClassNameForType(Type type) {
     return switch (type) {
+      _ihhna9u8.Appointment => 'Appointment',
+      _i3nlgzlh.AppointmentStatus => 'AppointmentStatus',
       _ibtwdjb5.CampusUser => 'CampusUser',
       _i30690kx.Department => 'Department',
       _i7bgtu6c.AnalyticsOverview => 'AnalyticsOverview',
+      _ieoj52kk.AppointmentSlot => 'AppointmentSlot',
+      _ide06gbu.AppointmentView => 'AppointmentView',
       _i29tr1k9.DepartmentAnalytics => 'DepartmentAnalytics',
       _iz50zoha.DepartmentSummary => 'DepartmentSummary',
+      _irjcjsvq.LobbyBoardItem => 'LobbyBoardItem',
       _icd2q2dz.QueueUpdateEvent => 'QueueUpdateEvent',
       _igweh8os.StaffDashboardData => 'StaffDashboardData',
       _iw21jy4w.TicketPositionInfo => 'TicketPositionInfo',
@@ -377,16 +472,26 @@ class Protocol extends _isc.SerializationManager
     }
 
     switch (data) {
+      case _ihhna9u8.Appointment():
+        return 'Appointment';
+      case _i3nlgzlh.AppointmentStatus():
+        return 'AppointmentStatus';
       case _ibtwdjb5.CampusUser():
         return 'CampusUser';
       case _i30690kx.Department():
         return 'Department';
       case _i7bgtu6c.AnalyticsOverview():
         return 'AnalyticsOverview';
+      case _ieoj52kk.AppointmentSlot():
+        return 'AppointmentSlot';
+      case _ide06gbu.AppointmentView():
+        return 'AppointmentView';
       case _i29tr1k9.DepartmentAnalytics():
         return 'DepartmentAnalytics';
       case _iz50zoha.DepartmentSummary():
         return 'DepartmentSummary';
+      case _irjcjsvq.LobbyBoardItem():
+        return 'LobbyBoardItem';
       case _icd2q2dz.QueueUpdateEvent():
         return 'QueueUpdateEvent';
       case _igweh8os.StaffDashboardData():
@@ -435,6 +540,12 @@ class Protocol extends _isc.SerializationManager
     if (dataClassName is! String) {
       return super.deserializeByClassName(data);
     }
+    if (dataClassName == 'Appointment') {
+      return deserialize<_ihhna9u8.Appointment>(data['data']);
+    }
+    if (dataClassName == 'AppointmentStatus') {
+      return deserialize<_i3nlgzlh.AppointmentStatus>(data['data']);
+    }
     if (dataClassName == 'CampusUser') {
       return deserialize<_ibtwdjb5.CampusUser>(data['data']);
     }
@@ -444,11 +555,20 @@ class Protocol extends _isc.SerializationManager
     if (dataClassName == 'AnalyticsOverview') {
       return deserialize<_i7bgtu6c.AnalyticsOverview>(data['data']);
     }
+    if (dataClassName == 'AppointmentSlot') {
+      return deserialize<_ieoj52kk.AppointmentSlot>(data['data']);
+    }
+    if (dataClassName == 'AppointmentView') {
+      return deserialize<_ide06gbu.AppointmentView>(data['data']);
+    }
     if (dataClassName == 'DepartmentAnalytics') {
       return deserialize<_i29tr1k9.DepartmentAnalytics>(data['data']);
     }
     if (dataClassName == 'DepartmentSummary') {
       return deserialize<_iz50zoha.DepartmentSummary>(data['data']);
+    }
+    if (dataClassName == 'LobbyBoardItem') {
+      return deserialize<_irjcjsvq.LobbyBoardItem>(data['data']);
     }
     if (dataClassName == 'QueueUpdateEvent') {
       return deserialize<_icd2q2dz.QueueUpdateEvent>(data['data']);

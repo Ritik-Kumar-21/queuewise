@@ -8,3 +8,5 @@ values:
   - ticketCancelled
   - queueStatusChanged
   - departmentUpdated
+  - appointmentBooked
+  - appointmentUpdated

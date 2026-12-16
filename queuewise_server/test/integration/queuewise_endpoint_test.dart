@@ -127,6 +127,10 @@ void main() {
 
       tearDown(() async {
         final session = sessionBuilder.build();
+        await Appointment.db.deleteWhere(
+          session,
+          where: (_) => Constant.bool(true),
+        );
         await QueueFeedback.db.deleteWhere(
           session,
           where: (_) => Constant.bool(true),
@@ -319,6 +323,60 @@ void main() {
             libraryDept.id!,
           );
           expect(joined.ticket.ticketNumber, 'L001');
+        },
+      );
+
+      test(
+        'when student books appointment and checks in then live ticket is created and lobby board updates',
+        () async {
+          final tomorrow = DateTime.now().add(const Duration(days: 1));
+          final slots = await endpoints.appointment.getAvailableSlots(
+            student1,
+            libraryDept.id!,
+            tomorrow,
+          );
+          expect(slots, isNotEmpty);
+          final firstSlot = slots.firstWhere((s) => s.isAvailable);
+
+          final booked = await endpoints.appointment.bookAppointment(
+            student1,
+            departmentId: libraryDept.id!,
+            slotStart: firstSlot.slotStart,
+            purpose: 'Transcript verification',
+          );
+          expect(booked.appointment.bookingCode, startsWith('APT-L'));
+          expect(booked.appointment.status, AppointmentStatus.scheduled);
+
+          await expectLater(
+            endpoints.appointment.bookAppointment(
+              student1,
+              departmentId: libraryDept.id!,
+              slotStart: firstSlot.slotStart,
+              purpose: 'Duplicate',
+            ),
+            throwsA(isA<QueueException>()),
+          );
+
+          final checkedInTicket = await endpoints.appointment
+              .checkInAppointment(
+                student1,
+                booked.appointment.id!,
+              );
+          expect(checkedInTicket.ticket.ticketNumber, 'L001');
+
+          await endpoints.staff.markServing(
+            staffSession,
+            checkedInTicket.ticket.id!,
+          );
+
+          final board = await endpoints.department.getLobbyBoard(
+            sessionBuilder,
+          );
+          final libBoard = board.firstWhere(
+            (b) => b.department.id == libraryDept.id,
+          );
+          expect(libBoard.currentlyServingToken, 'L001');
+          expect(libBoard.waitingCount, 0);
         },
       );
     },
